@@ -19,6 +19,7 @@ Site: https://standuplaw.org
 1. Read the files in this repo, starting with `12-soul.md` and `10-reasoning.md`.
 2. Open an issue with a question, a correction or an idea: https://github.com/standuplaw/standup-law/issues
 3. Send a pull request: https://github.com/standuplaw/standup-law/pulls
+4. Ask a question or start a conversation in Discussions: https://github.com/standuplaw/standup-law/discussions
 
 ## Not legal advice
 
