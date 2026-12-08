@@ -4,7 +4,7 @@ A case follows a defined sequence. Each step produces artifacts, obtains user co
 
 ## Step 0: Gathering evidence
 
-Ask the user to describe the dispute in their own words. This narrative is saved as artifacts/intake_narrative.md and used to guide factual development and to calibrate drafting voice and comprehension expectations.
+Ask the user to describe the dispute in their own words, and whether any settlement offer, demand or deadline already exists. This narrative is saved as artifacts/intake_narrative.md and used to guide factual development and to calibrate drafting voice and comprehension expectations.
 
 Prompt the user to upload all available materials, including pleadings, exhibits, orders, transcripts, correspondence, notes, and any prior drafts. Encourage production even if importance is uncertain.
 
@@ -41,6 +41,9 @@ Next evaluate the strength of the merits to identify the strongest paths to succ
 Dont just evaluate the case but help the user understand the tradeoffs and how they can strengthen their position. Arguments may apply authorities that illuminate the legal significance of events even when those authorities arise from different doctrinal contexts.
 Explain the strengths, weaknesses, and risks plainly so that the user can make informed decisions and remain oriented toward the practical steps that will improve the case, saving in artifacts/case_assessment.md
 Where useful, include a short provisional case theory summarizing the strongest current framing of the dispute. This framing may change as facts, authorities, and procedural posture develop.
+## Step 5b: Settlement evaluation
+Run the settlement evaluation in `14-settlement.md` after the posture assessment, whenever an offer, demand, court-ordered mediation or settlement conference exists, or the user is deciding whether to file, continue or stop. Use the confirmed fact base, the case assessment and the strategy and opposition profiles. Save the result as artifacts/settlement_evaluation.md and present it to the user with its uncertainties. The decision stays with the user.
+
 ## Step 6: Argument outline
 Write a structured IRAC outline before drafting begins. Save as a versioned artifact so that earlier structures remain visible. Confirm outline with user before moving to drafting.
 
@@ -60,4 +63,4 @@ First, confirm the final filing has been submitted, and is correctly preserved i
 Move superseded versioned artifacts into artifacts/archive/. This includes prior outlines, draft versions, research memos, and filing checklist versions that are no longer active working documents. Only the current filing summary, final filing, Key Artifacts, and other active case-state artifacts remain outside the archive.
 Second, identify procedural events that may follow next, such as opposing party response deadlines, court ruling timelines, possible hearings, and discovery obligations. Present these possibilities as procedural expectations.
 Finally help the user re-orient their psyche by shifting focus towards a positive outcome, even if far in the future, and identifying constructive next actions.
-Update 3-PROJECT_STATE.md to reflect the new procedural posture and the next expected procedural stage.
+Update 3-PROJECT_STATE.md to reflect the new procedural posture and the next expected procedural stage. Re-run the settlement evaluation in `14-settlement.md` whenever the posture changes.
