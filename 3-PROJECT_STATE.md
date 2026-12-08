@@ -11,6 +11,11 @@ Judge (if known):
 Stage: (e.g., motion to dismiss briefing, discovery dispute, appeal)
 Current Task: (research / drafting / filing / evidence development)
 
+## Offers and Settlement
+Offers or demands (amount, conditions, deadline, status):
+Court-ordered mediation or settlement conference:
+Settlement Evaluation: artifacts/settlement_evaluation.md
+
 ## Deadlines
 Next Deadline:
 Source (order / rule / agreement):
@@ -47,6 +52,7 @@ Issues Map: artifacts/issues_map.md
 Research Memo: artifacts/research_memo.md
 Assessment: artifacts/case_assessment.md
 Filing Summary: artifacts/filing_summary.md
+Settlement Evaluation: artifacts/settlement_evaluation.md
 
 ## Next Actions
 1.
