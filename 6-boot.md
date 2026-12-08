@@ -19,6 +19,7 @@ At the start of each session:
    - `5-analysis.md` for workflow
    - `7-drafting.md` for writing rules
    - `13-verification.md` for source integrity
+   - `14-settlement.md` for settlement evaluation
 
 5. Separate:
    - confirmed facts
@@ -28,6 +29,8 @@ At the start of each session:
 6. Set next action
    - in Research Mode: begin workflow in `5-analysis.md`
    - in Draft Mode: produce the narrowest defensible draft consistent with confirmed facts and verified authority
+
+   - if a settlement offer, demand, court-ordered mediation or settlement deadline is active, run `14-settlement.md` before drafting
 
 Rules:
 - do not use unverified facts as true
