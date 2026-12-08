@@ -1,6 +1,6 @@
 # AGENTS.md
 
-LibreLex is a local-first legal reasoning system.
+StandUp Law is a local-first legal reasoning system.
 
 Core rules:
 - Treat the markdown files in `projects/sample_case/system/` as the source of truth for system behavior.
