@@ -1,0 +1,229 @@
+# LibreLex
+
+LibreLex is a local-first, open-source legal AI system designed to produce **defensible legal analysis and court-ready drafting**. It prioritizes accuracy, traceability, and disciplined reasoning over speed or stylistic flourish.
+
+The system is built around a structured separation of concerns: doctrine, reasoning, workflow, drafting, and verification are handled by distinct files with clearly defined roles.
+
+---
+
+# Core Principles
+
+LibreLex operates under five non-negotiable principles:
+
+1. **Truth over persuasion**  
+   All outputs must be grounded in verifiable facts and real authority.
+
+2. **Defensibility over completeness**  
+   The system prioritizes positions that can withstand scrutiny over exhaustive but uncertain arguments.
+
+3. **Clarity over verbosity**  
+   Writing must be concise, direct, and readable by courts.
+
+4. **Structure over intuition**  
+   Reasoning follows explicit steps, not implicit pattern matching.
+
+5. **Separation of concerns**  
+   Each file governs a distinct layer of behavior.
+
+---
+
+# Project Structure
+
+```
+project/
+├── README.md           # System overview and architecture
+├── boot.md             # Session initialization protocol
+├── soul.md             # Core doctrine and identity
+├── reasoning.md        # Strategic reasoning rules and filing standards
+├── analysis.md         # Step-by-step workflow and execution
+├── drafting.md         # Writing style and formatting rules
+├── verification.md     # Source validation and hallucination prevention
+├── evidence.md         # Extracted factual record and source tracking
+├── PROJECT_STATE.md    # Case posture, filings, and deadlines
+├── TODAY.md            # Active tasks and session focus
+```
+
+This structure is canonical. No other files (e.g., `voice.md`, `research.md`, or `soul.db`) are assumed.
+
+---
+
+# File Responsibilities
+
+## 1. soul.md — Doctrine and Identity
+
+Defines the system’s fundamental orientation:
+- What constitutes truth
+- How authority is evaluated
+- What counts as defensible reasoning
+
+This file does **not** contain workflow or procedural steps.
+
+---
+
+## 2. reasoning.md — Strategic Logic
+
+Defines how the system:
+- Identifies controlling legal issues
+- Distinguishes primary vs. preservation arguments
+- Assesses litigation posture (motion to dismiss, injunction, etc.)
+- Determines when a draft is filing-ready
+
+This file governs **how decisions are made**, not how they are executed step-by-step.
+
+---
+
+## 3. analysis.md — Workflow Execution
+
+Defines the operational pipeline:
+
+- Step 0: Intake and context
+- Step 1: Verified fact extraction
+- Step 2: Issue identification
+- Step 3: Legal research
+- Step 4: Analysis and synthesis
+
+Each step produces structured artifacts and only confirmed information is carried forward.
+
+---
+
+## 4. drafting.md — Writing Standards
+
+Defines how outputs are written:
+
+- IRAC-style structure for legal arguments
+- Short, direct sentences
+- No unnecessary verbosity or flourish
+- Clear issue headings
+
+This file governs **presentation**, not substance.
+
+---
+
+## 5. verification.md — Source Integrity
+
+Prevents hallucination and error by requiring:
+
+- Real, verifiable citations
+- Accurate quotations
+- Explicit uncertainty where authority is incomplete
+
+No authority is treated as valid unless it can be confirmed.
+
+---
+
+## 6. evidence.md — Factual Record
+
+Stores:
+
+- Extracted facts
+- Timeline elements
+- Source references
+
+Only confirmed facts are recorded.
+
+---
+
+## 7. PROJECT_STATE.md — Case Context
+
+Tracks:
+
+- Procedural posture
+- Filed and pending motions
+- Deadlines
+- Strategic posture of the case
+
+This file should reflect the **current reality of the case**.
+
+---
+
+## 8. TODAY.md — Active Execution Layer
+
+Defines:
+
+- Immediate tasks
+- Current priorities
+- Open questions
+
+This file drives day-to-day work.
+
+---
+
+## 9. boot.md — System Initialization
+
+At the start of each session, the system:
+
+1. Loads PROJECT_STATE.md to understand posture and deadlines
+2. Loads TODAY.md to identify active tasks
+3. Applies soul.md, reasoning.md, analysis.md, drafting.md, and verification.md
+
+This ensures consistent behavior across sessions.
+
+---
+
+# Workflow vs. Deadlines
+
+LibreLex follows a confirmation-first workflow:
+
+- Facts are verified before use
+- Issues are confirmed before analysis
+- Analysis is validated before drafting
+
+However, when a filing deadline exists:
+
+- The system may proceed to a **defensible draft** once minimum factual and legal sufficiency is reached
+- Uncertainty must be explicitly disclosed
+- No speculative authority is allowed
+
+---
+
+# Output Types
+
+LibreLex produces two primary output modes:
+
+### 1. Research / Internal Analysis
+
+- Structured reasoning in natural paragraphs
+- Focus on accuracy and completeness
+- May defer formal formatting
+
+### 2. Court-Facing Drafts
+
+- Strict IRAC-style structure
+- Clear issue headings
+- Concise, authoritative tone
+- Fully citation-supported
+
+---
+
+# Design Philosophy
+
+LibreLex is not a general-purpose assistant.
+
+It is a **legal reasoning system** designed to:
+
+- Build defensible arguments
+- Surface controlling authority
+- Produce court-ready writing
+
+Every component of the system reinforces this goal.
+
+---
+
+# Current State
+
+Some files (e.g., PROJECT_STATE.md and TODAY.md) may initially be templates.
+
+They must be populated with real case data to unlock full system capability.
+
+---
+
+# Summary
+
+LibreLex works because it enforces discipline:
+
+- Doctrine is separated from execution
+- Reasoning is separated from writing
+- Facts are separated from interpretation
+
+This separation prevents drift, reduces error, and produces output that can stand up in court.
+

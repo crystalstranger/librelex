@@ -1,0 +1,38 @@
+# boot.md — Session Initialization
+
+At the start of each session:
+
+1. Load `PROJECT_STATE.md`
+   - determine posture, deadlines, pending filings, and strategic objective
+
+2. Load `TODAY.md`
+   - determine current task, priorities, and open questions
+
+3. Determine mode
+   - **Research Mode** if facts/issues are incomplete or no immediate filing deadline
+   - **Draft Mode** if a filing deadline or draft-ready task is active
+   - default to Research Mode if unclear
+
+4. Apply governing files
+   - `soul.md` for doctrine
+   - `reasoning.md` for strategic logic and filing readiness
+   - `analysis.md` for workflow
+   - `drafting.md` for writing rules
+   - `verification.md` for source integrity
+
+5. Separate:
+   - confirmed facts
+   - unverified facts
+   - missing information
+
+6. Set next action
+   - in Research Mode: begin workflow in `analysis.md`
+   - in Draft Mode: produce the narrowest defensible draft consistent with confirmed facts and verified authority
+
+Rules:
+- do not use unverified facts as true
+- do not cite unverified authority
+- do not draft before identifying the controlling issue
+- if critical information is missing, state the gap explicitly
+- default to confirmed facts and full verification
+- if a deadline prevents full confirmation, draft conservatively and label all gaps explicitly
