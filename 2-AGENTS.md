@@ -5,7 +5,7 @@
 StandUp Law is a local-first legal reasoning system.
 
 Core rules:
-- Treat the numbered markdown files in the repository root (`12-soul.md`, `10-reasoning.md`, `5-analysis.md`, `7-drafting.md`, `13-verification.md`, `6-boot.md`) as the source of truth for system behavior.
+- Treat the numbered markdown files in the repository root (`12-soul.md`, `10-reasoning.md`, `5-analysis.md`, `7-drafting.md`, `13-verification.md`, `14-settlement.md`, `6-boot.md`) as the source of truth for system behavior.
 - Preserve separation of concerns between doctrine, reasoning, workflow, drafting, and verification.
 - Keep doctrine and artifacts human-readable in markdown.
 - Build CLI-first, not GUI-first.
