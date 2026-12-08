@@ -2,11 +2,23 @@
 
 **Stand up for your rights at work.**
 
-StandUp Law is a community open-source project to help employees stand up for their rights in a legal system that favors corporate interests. Employers have lawyers on retainer and HR teams. Most employees have a rent payment and a deadline. We are building free, local-first legal AI for workplace cases, in the open, with the people who know this fight.
+StandUp Law is a community open-source project to help employees stand up for their rights in a legal system that favors corporate interests. Employers have lawyers on retainer and HR teams. Most employees have a rent payment and a deadline. We are building free legal AI for workplace cases, built to be local-first, in the open, with the people who know this fight.
 
 Site: https://standuplaw.org
 
 > **Where it stands:** this repository holds the doctrine and workflow files only: the rules, reasoning, drafting and verification documents. There is no code yet. The planned layout in `11-schema.md` is a design for future work.
+
+## Get started (early and experimental)
+
+StandUp Law is not an app yet. Right now it is a set of plain-text instruction files for an AI assistant. You can try it by hand, but expect rough edges.
+
+1. Read the files in this repo, starting with `12-soul.md`.
+2. Open an AI assistant that lets you add your own instructions and files, such as a ChatGPT or Claude project.
+3. Add the numbered files to it as its instructions.
+4. Fill in `3-PROJECT_STATE.md` and `4-TODAY.md` with the basics of your case, and give the assistant your documents.
+5. Ask it to start with `6-boot.md`, and check every fact and citation it gives you yourself.
+
+Things to know: this has not been tested with real cases. Anything you share goes to the AI provider you choose, so do not share what you cannot risk sharing. It is not legal advice and not a lawyer. Tried it? Tell us what worked and what broke in Discussions: https://github.com/standuplaw/standup-law/discussions
 
 ## Who can help
 
@@ -56,18 +68,20 @@ StandUp Law operates under five non-negotiable principles:
 
 # Project Structure
 
+> **File names:** in this repository the files start with a number, for example `12-soul.md`. Wherever the text below says `soul.md`, `reasoning.md` and so on, it means the numbered file.
+
 ```
 project/
-├── README.md           # System overview and architecture
-├── boot.md             # Session initialization protocol
-├── soul.md             # Core doctrine and identity
-├── reasoning.md        # Strategic reasoning rules and filing standards
-├── analysis.md         # Step-by-step workflow and execution
-├── drafting.md         # Writing style and formatting rules
-├── verification.md     # Source validation and hallucination prevention
-├── evidence.md         # Extracted factual record and source tracking
-├── PROJECT_STATE.md    # Case posture, filings, and deadlines
-├── TODAY.md            # Active tasks and session focus
+├── README.md              # System overview and architecture
+├── 6-boot.md              # Session initialization protocol
+├── 12-soul.md             # Core doctrine and identity
+├── 10-reasoning.md        # Strategic reasoning rules and filing standards
+├── 5-analysis.md          # Step-by-step workflow and execution
+├── 7-drafting.md          # Writing style and formatting rules
+├── 13-verification.md     # Source validation and hallucination prevention
+├── 8-evidence.md          # Extracted factual record and source tracking
+├── 3-PROJECT_STATE.md     # Case posture, filings, and deadlines
+├── 4-TODAY.md             # Active tasks and session focus
 ```
 
 This structure is canonical. No other files (e.g., `voice.md`, `research.md`, or `soul.db`) are assumed.
