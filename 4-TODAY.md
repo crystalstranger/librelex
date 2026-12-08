@@ -22,3 +22,7 @@ Describe the immediate objective for this session.
 
 ## Completed Today
 -
+
+## Offers and Deadlines
+- Offer or demand (amount, conditions, deadline, response status):
+- Court-ordered mediation or settlement conference (date, requirements):
