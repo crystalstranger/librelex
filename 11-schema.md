@@ -1,10 +1,10 @@
-librelex/
+standup-law/
 ├── README.md
 ├── pyproject.toml
 ├── .env.example
 ├── .gitignore
 ├── src/
-│   └── librelex/
+│   └── standup-law/
 │       ├── __init__.py
 │       ├── cli.py
 │       ├── config.py
