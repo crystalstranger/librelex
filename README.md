@@ -1,10 +1,34 @@
 # StandUp Law
 
-> **Status:** this repository currently contains the doctrine and workflow files only (the rules, reasoning, drafting and verification documents). There is no code tree yet; the planned layout in `schema.md` is a design for future work. Contributions are welcome.
+**Stand up for your rights at work.**
 
-StandUp Law is a local-first, open-source legal AI system designed to produce **defensible legal analysis and court-ready drafting**. It prioritizes accuracy, traceability, and disciplined reasoning over speed or stylistic flourish.
+StandUp Law is a community open-source project to help employees stand up for their rights in a legal system that favors corporate interests. Employers have lawyers on retainer and HR teams. Most employees have a rent payment and a deadline. We are building free, local-first legal AI for workplace cases, in the open, with the people who know this fight.
 
-The system is built around a structured separation of concerns: doctrine, reasoning, workflow, drafting, and verification are handled by distinct files with clearly defined roles.
+Site: https://standuplaw.org
+
+> **Where it stands:** this repository holds the doctrine and workflow files only: the rules, reasoning, drafting and verification documents. There is no code yet. The planned layout in `11-schema.md` is a design for future work.
+
+## Who can help
+
+- **Lawyers:** check the law. Review the rules and workflow files for errors and missing authority.
+- **Developers:** build the tool. There is no code yet, so the architecture is open.
+- **Employees:** bring real experience. Tell us what your case looked like and what you could not find or afford.
+
+## How to contribute
+
+1. Read the files in this repo, starting with `12-soul.md` and `10-reasoning.md`.
+2. Open an issue with a question, a correction or an idea: https://github.com/standuplaw/standup-law/issues
+3. Send a pull request: https://github.com/standuplaw/standup-law/pulls
+
+## Not legal advice
+
+StandUp Law is not a law firm and does not give legal advice.
+
+MIT licensed.
+
+## How it is built
+
+The system separates concerns: doctrine, reasoning, workflow, drafting, and verification are handled by distinct files with clearly defined roles. It prioritizes accuracy, traceability, and disciplined reasoning over speed or stylistic flourish.
 
 ---
 
@@ -12,20 +36,20 @@ The system is built around a structured separation of concerns: doctrine, reason
 
 StandUp Law operates under five non-negotiable principles:
 
-1. **Truth over persuasion**  
-   All outputs must be grounded in verifiable facts and real authority.
+1. **Truth over persuasion** 
+ All outputs must be grounded in verifiable facts and real authority.
 
-2. **Defensibility over completeness**  
-   The system prioritizes positions that can withstand scrutiny over exhaustive but uncertain arguments.
+2. **Defensibility over completeness** 
+ The system prioritizes positions that can withstand scrutiny over exhaustive but uncertain arguments.
 
-3. **Clarity over verbosity**  
-   Writing must be concise, direct, and readable by courts.
+3. **Clarity over verbosity** 
+ Writing must be concise, direct, and readable by courts.
 
-4. **Structure over intuition**  
-   Reasoning follows explicit steps, not implicit pattern matching.
+4. **Structure over intuition** 
+ Reasoning follows explicit steps, not implicit pattern matching.
 
-5. **Separation of concerns**  
-   Each file governs a distinct layer of behavior.
+5. **Separation of concerns** 
+ Each file governs a distinct layer of behavior.
 
 ---
 
