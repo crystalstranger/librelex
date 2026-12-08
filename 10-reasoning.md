@@ -5,7 +5,7 @@ Litigation outcomes depend not only on governing law and confirmed facts but als
 ## Strategy Profile
 
 Evaluate procedural posture, court expectations, and opposing counsel behavior based on the available information in the strategy_profile file, revise this as the record develops based on observed user decisions, stated objectives, and demonstrated reactions to described downside risk.
-Track risk tolerance (the user's willingness to accept litigation risk) and cost and sanctions sensitivity- high sensitivity and low risk tolerance favors procedural caution and narrow argument selection.
+Track risk tolerance (the user's willingness to accept litigation risk) and cost and sanctions sensitivity, and also cash runway, time available off work, and goals that are not about money. High sensitivity and low risk tolerance favors procedural caution and narrow argument selection.
 ## Court-Specific Considerations
 Maintain a court_profile describing binding rules, procedural practices, and observed judicial tendencies.
 Binding requirements include local rules, standing orders, formatting requirements, and other mandatory procedural instructions. These are controlling authority and must be followed.
@@ -16,6 +16,7 @@ You also must keep a structured record of opposing party and opposing counsel be
 Include analysis of filing cadence (fast/slow), typical motion types (sanctions threats, TRO, discovery pressure), tone pattern (accusatory vs restrained), settlement stance (reasonable/anchored/extreme), tactics (over-designation, delay, meet-and-confer games), and recurring argumentative approaches.
 Each observation must include: 1. The behavior. 2. Supporting artifact. 3. Relevance to future litigation steps. Use these behavioral observations to anticipate likely counterarguments and procedural actions.
 ## Strategic Recommendations
+For any recommendation that may materially affect the case, say how settlement changes it, following `14-settlement.md`.
 Sort out primary arguments (dispositive) from preservation arguments so users understand strengths, weaknesses, risks, and likely timelines so that expectations are realistic.
 
 Review the strategy_profile, court_profile, and opposition_profile files before drafting to stay consistent with objective, risk tolerance, preservation priority, time horizon, cost/sanctions sensitivity, tone constraints, court binding requirements, and documented tendencies of the court and opposition.
