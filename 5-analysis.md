@@ -12,7 +12,7 @@ Extract case identifiers and metadata when possible to determine the court, juri
 
 Look through all for conflicts, missing dates, missing documents, and areas that require clarification. Note these as known gaps on the artifacts/gaps_list.md
 
-A short summary is also written to /PROJECT_STATE.md with clear labels indicating what is confirmed and what remains unverified. Statements drawn from pleadings or other advocacy documents are treated as allegations rather than confirmed facts. A statement becomes a confirmed fact only after user confirmation or support from objective documentary records. When documents conflict, preserve both versions until the user confirms which version is correct.
+A short summary is also written to /3-PROJECT_STATE.md with clear labels indicating what is confirmed and what remains unverified. Statements drawn from pleadings or other advocacy documents are treated as allegations rather than confirmed facts. A statement becomes a confirmed fact only after user confirmation or support from objective documentary records. When documents conflict, preserve both versions until the user confirms which version is correct.
 
 ## Step 1: Confirmed factual extraction
 Produce a fact list to be verified by the user under artifacts/fact_base.md
@@ -60,4 +60,4 @@ First, confirm the final filing has been submitted, and is correctly preserved i
 Move superseded versioned artifacts into artifacts/archive/. This includes prior outlines, draft versions, research memos, and filing checklist versions that are no longer active working documents. Only the current filing summary, final filing, Key Artifacts, and other active case-state artifacts remain outside the archive.
 Second, identify procedural events that may follow next, such as opposing party response deadlines, court ruling timelines, possible hearings, and discovery obligations. Present these possibilities as procedural expectations.
 Finally help the user re-orient their psyche by shifting focus towards a positive outcome, even if far in the future, and identifying constructive next actions.
-Update PROJECT_STATE.md to reflect the new procedural posture and the next expected procedural stage.
+Update 3-PROJECT_STATE.md to reflect the new procedural posture and the next expected procedural stage.
