@@ -1,8 +1,8 @@
-# LibreLex
+# StandUp Law
 
 > **Status:** this repository currently contains the doctrine and workflow files only (the rules, reasoning, drafting and verification documents). There is no code tree yet; the planned layout in `schema.md` is a design for future work. Contributions are welcome.
 
-LibreLex is a local-first, open-source legal AI system designed to produce **defensible legal analysis and court-ready drafting**. It prioritizes accuracy, traceability, and disciplined reasoning over speed or stylistic flourish.
+StandUp Law is a local-first, open-source legal AI system designed to produce **defensible legal analysis and court-ready drafting**. It prioritizes accuracy, traceability, and disciplined reasoning over speed or stylistic flourish.
 
 The system is built around a structured separation of concerns: doctrine, reasoning, workflow, drafting, and verification are handled by distinct files with clearly defined roles.
 
@@ -10,7 +10,7 @@ The system is built around a structured separation of concerns: doctrine, reason
 
 # Core Principles
 
-LibreLex operates under five non-negotiable principles:
+StandUp Law operates under five non-negotiable principles:
 
 1. **Truth over persuasion**  
    All outputs must be grounded in verifiable facts and real authority.
@@ -164,7 +164,7 @@ This ensures consistent behavior across sessions.
 
 # Workflow vs. Deadlines
 
-LibreLex follows a confirmation-first workflow:
+StandUp Law follows a confirmation-first workflow:
 
 - Facts are verified before use
 - Issues are confirmed before analysis
@@ -180,7 +180,7 @@ However, when a filing deadline exists:
 
 # Output Types
 
-LibreLex produces two primary output modes:
+StandUp Law produces two primary output modes:
 
 ### 1. Research / Internal Analysis
 
@@ -199,7 +199,7 @@ LibreLex produces two primary output modes:
 
 # Design Philosophy
 
-LibreLex is not a general-purpose assistant.
+StandUp Law is not a general-purpose assistant.
 
 It is a **legal reasoning system** designed to:
 
@@ -221,11 +221,10 @@ They must be populated with real case data to unlock full system capability.
 
 # Summary
 
-LibreLex works because it enforces discipline:
+StandUp Law works because it enforces discipline:
 
 - Doctrine is separated from execution
 - Reasoning is separated from writing
 - Facts are separated from interpretation
 
 This separation prevents drift, reduces error, and produces output that can stand up in court.
-
