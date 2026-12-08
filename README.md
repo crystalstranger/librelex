@@ -26,6 +26,19 @@ Things to know: this has not been tested with real cases. Anything you share goe
 - **Developers:** build the tool. There is no code yet, so the architecture is open.
 - **Employees:** bring real experience. Tell us what your case looked like and what you could not find or afford.
 
+## Settlement is part of the job
+
+Most workplace cases end in a settlement, not a verdict. An assistant that only argues can leave real money and months of your life on the table. StandUp Law should judge settlement as carefully as it judges the merits: ask for a lot, stay credible, and weigh what fighting really costs.
+
+A good settlement evaluation looks at:
+- how strong the claims and the evidence are, and the range of likely outcomes, not one number
+- what continuing costs in money, time and stress
+- what you give up while you fight, such as a job search or income
+- what the other side wants, and how they have acted so far
+- your own risk tolerance and deadlines
+
+Where it stands: a dedicated settlement evaluation step is not written yet. General-purpose AI is often weak at this part: anchoring, loss aversion and overconfidence about your own case all skew its advice. It needs careful design and review by lawyers and people who have been through a settlement.
+
 ## How to contribute
 
 1. Read the files in this repo, starting with `12-soul.md` and `10-reasoning.md`.
