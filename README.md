@@ -92,6 +92,7 @@ project/
 ├── 5-analysis.md          # Step-by-step workflow and execution
 ├── 7-drafting.md          # Writing style and formatting rules
 ├── 13-verification.md     # Source validation and hallucination prevention
+├── 14-settlement.md       # Settlement evaluation, including court-ordered settlement
 ├── 8-evidence.md          # Extracted factual record and source tracking
 ├── 3-PROJECT_STATE.md     # Case posture, filings, and deadlines
 ├── 4-TODAY.md             # Active tasks and session focus
