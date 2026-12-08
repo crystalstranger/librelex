@@ -1,8 +1,8 @@
 # Evidence Model
 
-LibreLex is built around the principle that legal reasoning must be grounded in identifiable evidence. The system treats retrieved text as the foundation of all analysis. Language models operate on evidence rather than on unrestricted prompts, and every research output is expected to remain traceable to its sources.
+StandUp Law is built around the principle that legal reasoning must be grounded in identifiable evidence. The system treats retrieved text as the foundation of all analysis. Language models operate on evidence rather than on unrestricted prompts, and every research output is expected to remain traceable to its sources.
 
-An evidence-centered design ensures that legal conclusions can be inspected and verified. Rather than presenting isolated answers, LibreLex assembles collections of relevant material that support structured reasoning. These collections are referred to as evidence packs.
+An evidence-centered design ensures that legal conclusions can be inspected and verified. Rather than presenting isolated answers, StandUp Law assembles collections of relevant material that support structured reasoning. These collections are referred to as evidence packs.
 
 ## Memory Formation
 
