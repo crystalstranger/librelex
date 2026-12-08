@@ -1,5 +1,7 @@
 # LibreLex
 
+> **Status:** this repository currently contains the doctrine and workflow files only (the rules, reasoning, drafting and verification documents). There is no code tree yet; the planned layout in `schema.md` is a design for future work. Contributions are welcome.
+
 LibreLex is a local-first, open-source legal AI system designed to produce **defensible legal analysis and court-ready drafting**. It prioritizes accuracy, traceability, and disciplined reasoning over speed or stylistic flourish.
 
 The system is built around a structured separation of concerns: doctrine, reasoning, workflow, drafting, and verification are handled by distinct files with clearly defined roles.
