@@ -38,5 +38,45 @@ class T(unittest.TestCase):
         out = s.assemble_output(new, rows)
         self.assertNotIn("NOT READY", out)
 
+class Manual(unittest.TestCase):
+    TEXT = ("See Smith v. Jones, 999 U.S. 111 (2020). Also Doe v. Acme Corp., No. 1:23-cv-456 "
+            "(D. Md. Jan. 5, 2024). Also Wrong v. Name, 998 U.S. 222 (2019).")
+
+    def lookup(self, text, token):
+        out = []
+        for c, st in (("999 U.S. 111", 404), ("998 U.S. 222", 404)):
+            i = text.index(c)
+            out.append({"citation": c, "start_index": i, "end_index": i + len(c), "status": st, "clusters": []})
+        return out
+
+    def auths(self):
+        return [
+            {"file": "smith.txt", "text": s._norm("Smith v. Jones 999 U.S. 111 opinion text"), "declared": []},
+            {"file": "doe.txt", "text": s._norm("Doe v. Acme Corp. opinion"),
+             "declared": ["Doe v. Acme Corp., No. 1:23-cv-456 (D. Md. Jan. 5, 2024)"]},
+            {"file": "other.txt", "text": s._norm("Totally Different v. Case 998 U.S. 222"), "declared": []},
+        ]
+
+    def test_user_supplied_and_override(self):
+        rows, new = s.check_citations(self.TEXT, "t", lookup=self.lookup, authorities=self.auths())
+        st = {r["citation"]: r["status"] for r in rows}
+        self.assertEqual(st["999 U.S. 111"], "VERIFIED (user-supplied)")
+        self.assertTrue(any(r["status"] == "VERIFIED (user-supplied)" and "Doe" in r["citation"] for r in rows))
+        # name does not match the file, so it is NOT accepted
+        self.assertEqual(st["998 U.S. 222"], "UNVERIFIED")
+        self.assertIn("[CITATION REMOVED: 998 U.S. 222", new)
+        self.assertIn("999 U.S. 111", new)
+        # explicit override
+        rows, new = s.check_citations(self.TEXT, "t", lookup=self.lookup, authorities=self.auths(),
+                                      overrides={"998 U.S. 222": "my PACER copy"})
+        st = {r["citation"]: r["status"] for r in rows}
+        self.assertEqual(st["998 U.S. 222"], "USER OVERRIDE")
+        out = s.assemble_output(new, rows)
+        self.assertIn("USER OVERRIDE", out)
+        self.assertIn("NOT checked by anyone", out)
+        self.assertNotIn("NOT READY TO FILE", out)
+        self.assertIn("998 U.S. 222", new)
+
+
 if __name__ == "__main__":
     unittest.main()
