@@ -35,12 +35,24 @@ python standup.py check some-answer.txt
 
 Answers are saved in `my-case/outputs/`, with the unedited model answer next to each one as `.raw.txt`.
 
+## Your own opinions (manual override)
+
+Some opinions are not in CourtListener, for example ones you pulled from PACER by hand. Two ways to use them:
+
+1. **Supply the file.** Put the opinion as a `.txt` or `.md` file in `my-case/documents/authorities/`. (PDF works only if the `pdftotext` program is installed.) The model sees the file, and a citation is marked **VERIFIED (user-supplied)** when the citation and the case name both match that file. For an opinion with no reporter citation (a slip opinion or docket number), start the file with a line like:
+   `Citation: Doe v. Acme Corp., No. 1:23-cv-456 (D. Md. Jan. 5, 2024)`
+   The tool only checks that your file matches the citation. It cannot tell if the file is a real opinion.
+2. **Override one citation.** Add `--override "998 U.S. 222 | my PACER copy"` to `ask` or `check`, or list citations one per line in `my-case/overrides.txt` (`citation | reason`). The ledger shows **USER OVERRIDE** and the output starts with a note. Nothing checks these. You are responsible for them.
+
+Citations that match neither stay UNVERIFIED and are removed.
+
 ## How the citation check works
 
 CourtListener finds every case citation in the answer and looks it up. Each one gets a status:
 
 - **VERIFIED**: the case exists and its name matches the citation.
 - **UNVERIFIED**: not found, not a real reporter, or ambiguous. Case citations that fail are removed from the text.
+- **VERIFIED (user-supplied)** and **USER OVERRIDE**: see above.
 - **CONFLICT**: the citation exists but belongs to a different case than the name written next to it. Removed.
 
 If anything fails, the output starts with a warning and "NOT READY TO FILE".
