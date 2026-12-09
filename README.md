@@ -12,13 +12,15 @@ Site: https://standuplaw.org
 
 StandUp Law is not an app yet. Right now it is a set of plain-text instruction files for an AI assistant. You can try it by hand, but expect rough edges.
 
+**Before you start:** anything you give an AI assistant goes to the company that runs it. Do not upload your real documents until you have checked that provider's privacy and data-retention settings and decided what you can risk sharing. Remove names and account numbers where you can.
+
 1. Read the files in this repo, starting with `12-soul.md`.
 2. Open an AI assistant that lets you add your own instructions and files, such as a ChatGPT or Claude project.
 3. Add the numbered files to it as its instructions.
-4. Fill in `3-PROJECT_STATE.md` and `4-TODAY.md` with the basics of your case, and give the assistant your documents.
-5. Ask it to start with `6-boot.md`, and check every fact and citation it gives you yourself.
+4. First run: use a made-up case, not yours. Ask it to start with `6-boot.md` and work through the fictional case in [`examples/settlement-test-case.md`](examples/settlement-test-case.md). See if it asks sensible questions and separates facts from guesses.
+5. Only then, if you are comfortable with the privacy risk, fill in `3-PROJECT_STATE.md` and `4-TODAY.md` with your own case and add your documents. Check every fact and citation it gives you yourself.
 
-Things to know: this has not been tested with real cases. Anything you share goes to the AI provider you choose, so do not share what you cannot risk sharing. It is not legal advice and not a lawyer. Tried it? Tell us what worked and what broke in Discussions: https://github.com/standuplaw/standup-law/discussions
+This has not been tested with real cases. It is not legal advice and not a lawyer. Tried it? Tell us what worked and what broke in Discussions: https://github.com/standuplaw/standup-law/discussions
 
 ## Who can help
 
