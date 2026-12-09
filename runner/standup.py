@@ -12,6 +12,8 @@ import datetime
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
 import urllib.error
 import urllib.parse
@@ -177,7 +179,129 @@ def classify(item, text):
     return row
 
 
-def check_citations(text, token, lookup=courtlistener_lookup):
+
+OK_PREFIXES = ("VERIFIED", "USER OVERRIDE")
+
+
+def is_accepted(status):
+    return status.startswith(OK_PREFIXES)
+
+
+def _norm(s):
+    return re.sub(r"\s+", " ", (s or "").lower()).strip()
+
+
+def _flex_re(cite):
+    """Regex that finds a citation in text even if spacing differs."""
+    parts = [re.escape(w) for w in cite.split()]
+    return re.compile(r"\s+".join(parts), re.I)
+
+
+def load_authorities(case_dir):
+    """Opinions you downloaded yourself (for example from PACER), kept in
+    <case>/documents/authorities/. .txt and .md are read directly. .pdf is read
+    only if the pdftotext program is installed. A file may start with lines like
+        Citation: Smith v. Jones, No. 1:23-cv-456 (D. Md. Jan. 5, 2024)
+    for opinions that have no reporter citation."""
+    folder = os.path.join(case_dir, "documents", "authorities")
+    found, skipped = [], []
+    if not os.path.isdir(folder):
+        return found, skipped
+    for fn in sorted(os.listdir(folder)):
+        path = os.path.join(folder, fn)
+        low = fn.lower()
+        text = ""
+        if low.endswith((".txt", ".md")):
+            text = read_text(path)
+        elif low.endswith(".pdf") and shutil.which("pdftotext"):
+            try:
+                text = subprocess.run(["pdftotext", path, "-"], capture_output=True,
+                                      text=True, timeout=60).stdout
+            except (OSError, subprocess.SubprocessError):
+                text = ""
+        if not text.strip():
+            skipped.append(fn)
+            continue
+        declared = [m.group(1).strip() for m in
+                    re.finditer(r"^\s*(?:citation|cite)\s*:\s*(.+)$", text[:3000], re.I | re.M)]
+        found.append({"file": fn, "text": _norm(text), "declared": declared})
+    return found, skipped
+
+
+def load_overrides(case_dir, cli_values):
+    """Citations the user explicitly accepts without a check.
+    One per line in <case>/overrides.txt as 'citation | reason', plus --override."""
+    out = {}
+    for line in read_text(os.path.join(case_dir, "overrides.txt")).splitlines():
+        line = line.strip()
+        if line and not line.startswith("#"):
+            cite, _, reason = line.partition("|")
+            out[cite.strip()] = reason.strip()
+    for v in cli_values or []:
+        cite, _, reason = v.partition("|")
+        out[cite.strip()] = reason.strip()
+    return out
+
+
+def _name_before(text, start):
+    before = text[max(0, (start or 0) - 120):(start or 0)]
+    m = re.search(r"([A-Z][\w.'&,\- ]+? v\.? [\w.'&,\- ]+?),?\s*\(?$", before.rstrip())
+    return m.group(1).strip() if m else ""
+
+
+def apply_manual_sources(rows, text, authorities, overrides):
+    """Match citations against your own files and explicit overrides."""
+    # 1. Citations that are in your own authority files.
+    for r in rows:
+        if is_accepted(r["status"]):
+            continue
+        cite = _norm(r["citation"])
+        name_words = _words(_name_before(text, r["start"]))
+        for a in authorities:
+            in_file = cite and cite in a["text"]
+            declared = any(_norm(d) == cite or cite in _norm(d) for d in a["declared"])
+            if not (in_file or declared):
+                continue
+            if name_words and not (name_words & _words(a["text"][:5000] + " ".join(a["declared"]))):
+                continue  # citation present but the case name does not match this file
+            r["status"] = "VERIFIED (user-supplied)"
+            r["where_checked"] = f"your file: documents/authorities/{a['file']}"
+            r["note"] = ("Matched the citation and case name against a file you supplied. "
+                         "The tool did not check that the file is a real opinion.")
+            break
+    # 2. Declared citations in your files that the lookup never detected
+    #    (slip opinions, docket numbers, and so on).
+    for a in authorities:
+        for d in a["declared"]:
+            m = _flex_re(d).search(text)
+            if m and not any(r["start"] is not None and r["start"] <= m.start() < r["end"] for r in rows):
+                rows.append({"citation": m.group(0), "start": m.start(), "end": m.end(),
+                             "court": "", "year": "",
+                             "where_checked": f"your file: documents/authorities/{a['file']}",
+                             "status": "VERIFIED (user-supplied)",
+                             "note": "Declared in the file's Citation: line. Not checked against any database."})
+    # 3. Explicit per-citation overrides. These are shown loudly.
+    for cite, reason in overrides.items():
+        hits = [r for r in rows if _norm(r["citation"]) == _norm(cite)]
+        if not hits:
+            m = _flex_re(cite).search(text)
+            if not m:
+                continue
+            hits = [{"citation": m.group(0), "start": m.start(), "end": m.end(), "court": "",
+                     "year": "", "where_checked": "", "status": "", "note": ""}]
+            rows.append(hits[0])
+        for r in hits:
+            if r["status"].startswith("VERIFIED"):
+                continue
+            r["status"] = "USER OVERRIDE"
+            r["where_checked"] = ""
+            r["note"] = ("You told the tool to accept this citation"
+                         + (f" ({reason})" if reason else "")
+                         + ". It was NOT checked by anyone. You are responsible for it.")
+    return rows
+
+
+def check_citations(text, token, lookup=courtlistener_lookup, authorities=(), overrides=None):
     """Return (rows, new_text). Case citations that are not VERIFIED are removed
     from the text. Statutes are flagged UNVERIFIED and marked inline, never trusted."""
     results = lookup(text, token)
@@ -190,11 +314,13 @@ def check_citations(text, token, lookup=courtlistener_lookup):
                      "court": "", "year": "", "where_checked": "",
                      "status": "UNVERIFIED",
                      "note": "Statute or regulation. This runner does not check these. Open the official text."})
+    rows = apply_manual_sources(rows, text, list(authorities), overrides or {})
+    rows.sort(key=lambda r: r["start"] if r["start"] is not None else 0)
     edits = []
     for r in rows:
         if r["start"] is None:
             continue
-        if r["status"] == "VERIFIED":
+        if is_accepted(r["status"]):
             continue
         is_statute = bool(STATUTE_RE.fullmatch(r["citation"])) or "Statute or regulation" in r["note"]
         if is_statute:
@@ -218,16 +344,21 @@ def render_ledger(rows):
             lines.append(f"  - {r['note']}")
     lines.append("")
     lines.append("VERIFIED means the case exists in CourtListener and the name matches the "
-                 "citation. It does not mean the case says what the answer claims, or that it "
+                 "citation. VERIFIED (user-supplied) means it matched a file you supplied. "
+                 "USER OVERRIDE means you accepted it without any check. None of these mean the case says what the answer claims, or that it "
                  "is still good law. Read it yourself.")
     return "\n".join(lines) + "\n"
 
 
 def assemble_output(answer, rows):
-    bad = [r for r in rows if r["status"] != "VERIFIED"]
+    bad = [r for r in rows if not is_accepted(r["status"])]
+    manual = [r for r in rows if r["status"] == "USER OVERRIDE"]
     head = ""
+    if manual:
+        head += (f"NOTE: {len(manual)} citation(s) were accepted because you told the tool to "
+                 "(USER OVERRIDE). Nothing checked them. See the ledger.\n\n")
     if bad:
-        head = (f"WARNING: {len(bad)} citation(s) could not be verified. Case citations that "
+        head += (f"WARNING: {len(bad)} citation(s) could not be verified. Case citations that "
                 "failed were removed from the text below. Statutes are never checked by this "
                 "tool.\n\nNOT READY TO FILE.\n\n")
     return head + answer.strip() + "\n\n" + render_ledger(rows) + FOOTER
@@ -237,7 +368,7 @@ def assemble_output(answer, rows):
 
 def cmd_init(args):
     case = os.path.abspath(args.case)
-    os.makedirs(os.path.join(case, "documents"), exist_ok=True)
+    os.makedirs(os.path.join(case, "documents", "authorities"), exist_ok=True)
     os.makedirs(os.path.join(case, "outputs"), exist_ok=True)
     print("A few plain questions. Press Enter to skip any. Answers stay in your case folder.\n")
     qs = [
@@ -267,6 +398,7 @@ def cmd_init(args):
                 f.write(body)
             print(f"Wrote {name}")
     print(f"\nPut your documents (as .txt or .md files) in {os.path.join(case, 'documents')}.")
+    print(f"Opinions you downloaded yourself (for example from PACER) go in {os.path.join(case, 'documents', 'authorities')}.")
     print('Then run:  python standup.py ask "your question" --case ' + args.case)
     print("Reminder: your case text is sent to the AI provider you choose. Do not share what you cannot risk sharing.")
 
@@ -295,6 +427,15 @@ def cmd_ask(args):
     rules = find_rules_dir(args.rules)
     system = build_system_prompt(rules)
     context = build_case_context(os.path.abspath(args.case))
+    auth_dir = os.path.join(os.path.abspath(args.case), "documents", "authorities")
+    if os.path.isdir(auth_dir):
+        extra = []
+        for fn in sorted(os.listdir(auth_dir)):
+            if fn.lower().endswith((".txt", ".md")):
+                extra.append(f"===== documents/authorities/{fn} (supplied by the user) =====\n"
+                             + read_text(os.path.join(auth_dir, fn)))
+        if extra:
+            context = (context + "\n\n" if context else "") + "\n\n".join(extra)
     user = (f"CASE FILES\n\n{context}\n\n---\n\nTASK: {args.task}\n\n"
             "Follow the Citation Check Protocol. Only cite authorities you are sure exist. "
             "Write full citations (volume, reporter, page).") if context else \
@@ -302,7 +443,13 @@ def cmd_ask(args):
     print("Asking the model...", file=sys.stderr)
     answer = call_model(provider, model, key, system, user)
     print("Checking citations against CourtListener...", file=sys.stderr)
-    rows, cleaned = check_citations(answer, cl)
+    case_dir = os.path.abspath(args.case)
+    auths, skipped = load_authorities(case_dir)
+    if skipped:
+        print("Could not read these authority files (use .txt/.md, or install pdftotext for PDFs): "
+              + ", ".join(skipped), file=sys.stderr)
+    rows, cleaned = check_citations(answer, cl, authorities=auths,
+                                    overrides=load_overrides(case_dir, args.override))
     final = assemble_output(cleaned, rows)
     out_dir = os.path.join(os.path.abspath(args.case), "outputs")
     os.makedirs(out_dir, exist_ok=True)
@@ -323,7 +470,11 @@ def cmd_check(args):
     text = read_text(args.file)
     if not text:
         raise RunnerError(f"Could not read {args.file}.")
-    rows, cleaned = check_citations(text, cl)
+    auths, overrides = [], load_overrides("", args.override)
+    if args.case:
+        auths = load_authorities(os.path.abspath(args.case))[0]
+        overrides = load_overrides(os.path.abspath(args.case), args.override)
+    rows, cleaned = check_citations(text, cl, authorities=auths, overrides=overrides)
     print(assemble_output(cleaned, rows))
 
 
@@ -340,9 +491,14 @@ def main(argv=None):
     s.add_argument("--rules", help="folder with the StandUp Law rule files")
     s.add_argument("--provider", choices=["openai", "anthropic"])
     s.add_argument("--model")
+    s.add_argument("--override", action="append", metavar='"CITATION | reason"',
+                   help="accept this citation without any check (repeatable). Shown in the ledger as USER OVERRIDE")
     s.set_defaults(fn=cmd_ask)
     s = sub.add_parser("check", help="check the citations in any text file")
     s.add_argument("file")
+    s.add_argument("--case", help="case folder, to use your own files in documents/authorities")
+    s.add_argument("--override", action="append", metavar='"CITATION | reason"',
+                   help="accept this citation without any check (repeatable)")
     s.set_defaults(fn=cmd_check)
     args = p.parse_args(argv)
     try:
