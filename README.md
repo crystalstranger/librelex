@@ -30,7 +30,7 @@ This has not been tested with real cases. It is not legal advice and not a lawye
 
 ## Settlement is part of the job
 
-Most workplace cases end in a settlement, not a verdict. An assistant that only argues can leave real money and months of your life on the table. StandUp Law should judge settlement as carefully as it judges the merits: ask for a lot, stay credible, and weigh what fighting really costs.
+Many workplace disputes end in a settlement, not a verdict. An assistant that only argues can leave real money and months of your life on the table. StandUp Law should judge settlement as carefully as it judges the merits: ask for a lot, stay credible, and weigh what fighting really costs.
 
 A good settlement evaluation looks at:
 - how strong the claims and the evidence are, and the range of likely outcomes, not one number
@@ -39,7 +39,7 @@ A good settlement evaluation looks at:
 - what the other side wants, and how they have acted so far
 - your own risk tolerance and deadlines
 
-Where it stands: a dedicated settlement evaluation step is not written yet. General-purpose AI is often weak at this part: anchoring, loss aversion and overconfidence about your own case all skew its advice. It needs careful design and review by lawyers and people who have been through a settlement.
+Where it stands: a first draft of the settlement step is written in [`14-settlement.md`](14-settlement.md). It has not been tested on real cases and has not been reviewed by lawyers. General-purpose AI is often weak at this part: anchoring, loss aversion and overconfidence about your own case all skew its advice. It needs careful review by lawyers and people who have been through a settlement.
 
 ## How to contribute
 
